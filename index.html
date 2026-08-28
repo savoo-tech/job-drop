@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Drop 🚀</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f7fb;
+            color: #171717;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #111827, #4f46e5);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            background: white;
+            max-width: 850px;
+            margin: auto;
+            padding: 10px;
+            border-radius: 12px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .jobs {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .jobs h2 {
+            margin-bottom: 25px;
+            font-size: 30px;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .job-card h3 {
+            margin-bottom: 10px;
+            color: #4f46e5;
+        }
+
+        .job-info {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .apply {
+            display: inline-block;
+            background: #111827;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+        }
+
+        footer {
+            text-align: center;
+            background: #111827;
+            color: white;
+            padding: 25px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JOB DROP 🚀</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#jobs">Jobs</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Your next job just dropped.</h1>
+    <p>Find opportunities. Apply. Get hired. 💼</p>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search for jobs...">
+        <input type="text" placeholder="Location">
+        <button>Search 🔎</button>
+    </div>
+</section>
+
+<section class="jobs" id="jobs">
+
+    <h2>🔥 Just Dropped</h2>
+
+    <div class="job-card">
+        <h3>Medical Laboratory Technologist</h3>
+        <p class="job-info">🏢 ABC Diagnostics &nbsp; | &nbsp; 📍 Karachi &nbsp; | &nbsp; 💼 Full-time</p>
+        <p>Looking for a motivated medical laboratory technologist to join our team.</p>
+        <br>
+        <a href="#" class="apply">Apply Now →</a>
+    </div>
+
+    <div class="job-card">
+        <h3>Data Entry Operator</h3>
+        <p class="job-info">🏢 XYZ Company &nbsp; | &nbsp; 🏠 Remote &nbsp; | &nbsp; 💼 Full-time</p>
+        <p>Remote opportunity for an organized and detail-oriented data entry operator.</p>
+        <br>
+        <a href="#" class="apply">Apply Now →</a>
+    </div>
+
+    <div class="job-card">
+        <h3>Junior Graphic Designer</h3>
+        <p class="job-info">🏢 Creative Studio &nbsp; | &nbsp; 📍 Lahore &nbsp; | &nbsp; 💼 Full-time</p>
+        <p>Join our creative team and work on exciting digital projects.</p>
+        <br>
+        <a href="#" class="apply">Apply Now →</a>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Job Drop 🚀 — Your next opportunity starts here.
+</footer>
+
+</body>
+</html>
