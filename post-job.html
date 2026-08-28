@@ -88,6 +88,12 @@ button {
 button:hover {
     background: #4f46e5;
 }
+
+#message {
+    margin-top: 18px;
+    text-align: center;
+    font-weight: bold;
+}
 </style>
 </head>
 
@@ -107,21 +113,20 @@ button:hover {
 Add a new job opportunity to Job Drop Pakistan.
 </p>
 
-<form>
+<form id="jobForm">
 
 <label>Job Title</label>
-<input type="text" placeholder="e.g. Graphic Designer">
+<input id="title" type="text" placeholder="e.g. Graphic Designer" required>
 
 <label>Company Name</label>
-<input type="text" placeholder="e.g. ABC Company">
+<input id="company" type="text" placeholder="e.g. ABC Company" required>
 
 <label>Location</label>
-<input type="text" placeholder="e.g. Karachi, Pakistan">
+<input id="location" type="text" placeholder="e.g. Karachi, Pakistan" required>
 
 <label>Category</label>
-
-<select>
-<option>Select Category</option>
+<select id="category" required>
+<option value="">Select Category</option>
 <option>IT & Software</option>
 <option>Healthcare</option>
 <option>Education</option>
@@ -135,9 +140,8 @@ Add a new job opportunity to Job Drop Pakistan.
 </select>
 
 <label>Job Type</label>
-
-<select>
-<option>Select Job Type</option>
+<select id="job_type" required>
+<option value="">Select Job Type</option>
 <option>Full-time</option>
 <option>Part-time</option>
 <option>Internship</option>
@@ -146,29 +150,89 @@ Add a new job opportunity to Job Drop Pakistan.
 </select>
 
 <label>Salary</label>
-<input type="text" placeholder="e.g. Rs. 50,000 - 70,000">
+<input id="salary" type="text" placeholder="e.g. Rs. 50,000 - 70,000">
 
 <label>Job Description</label>
-<textarea placeholder="Write the job description..."></textarea>
+<textarea id="description" placeholder="Write the job description..." required></textarea>
 
 <label>Requirements</label>
-<textarea placeholder="Write the job requirements..."></textarea>
+<textarea id="requirements" placeholder="Write the job requirements..." required></textarea>
 
 <label>Application Link</label>
-<input type="url" placeholder="https://example.com/apply">
+<input id="apply_link" type="url" placeholder="https://example.com/apply" required>
 
 <label>Application Deadline</label>
-<input type="date">
+<input id="deadline" type="date">
 
-<button type="submit">
-Publish Job 🚀
-</button>
+<button type="submit">Publish Job 🚀</button>
+
+<p id="message"></p>
 
 </form>
 
 </div>
-
 </div>
+
+<script>
+const SUPABASE_URL = "https://dmftgjuruozughqwhiuz.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_MLlgrwNrupJLjtgtczYVjw_XL9L7rHd";
+
+document.getElementById("jobForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("message");
+    const button = document.querySelector("button");
+
+    button.disabled = true;
+    button.textContent = "Publishing...";
+
+    const job = {
+        title: document.getElementById("title").value,
+        company: document.getElementById("company").value,
+        location: document.getElementById("location").value,
+        category: document.getElementById("category").value,
+        job_type: document.getElementById("job_type").value,
+        salary: document.getElementById("salary").value,
+        description: document.getElementById("description").value,
+        requirements: document.getElementById("requirements").value,
+        apply_link: document.getElementById("apply_link").value,
+        deadline: document.getElementById("deadline").value || null
+    };
+
+    try {
+        const response = await fetch(
+            SUPABASE_URL + "/rest/v1/jobs",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": "Bearer " + SUPABASE_KEY,
+                    "Prefer": "return=minimal"
+                },
+                body: JSON.stringify(job)
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(await response.text());
+        }
+
+        message.textContent = "✅ Job published successfully!";
+        message.style.color = "green";
+
+        document.getElementById("jobForm").reset();
+
+    } catch (error) {
+        console.error(error);
+        message.textContent = "❌ Could not publish the job. Please try again.";
+        message.style.color = "red";
+    }
+
+    button.disabled = false;
+    button.textContent = "Publish Job 🚀";
+});
+</script>
 
 </body>
 </html>
